@@ -18,6 +18,9 @@ interface Engine4TokenResponse {
 	error_description?: string;
 }
 
+// Identifies logins from this integration in the ENGINE4 login log
+const COMPONENT_IDENTIFIER = 'ENGINE4_INTEGRATION_N8N';
+
 export class Engine4Api implements ICredentialType {
 	name = 'engine4Api';
 
@@ -94,6 +97,7 @@ export class Engine4Api implements ICredentialType {
 				username: credentials.username,
 				password: credentials.password,
 				with_refresh_token: false,
+				component_identifier: COMPONENT_IDENTIFIER,
 			},
 		})) as { statusCode: number; body: Engine4TokenResponse | undefined };
 
